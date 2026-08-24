@@ -63,6 +63,7 @@ Currently supported bus routes include:
 - M42
 - M104
 
+
 Bus stops, route patterns, and map geometry are derived from MTA GTFS data.
 
 ## Tech Stack
@@ -85,24 +86,6 @@ data/         Subway and bus transit data
 routing/      Subway and bus routing logic
 storage/      Local preferences and saved-route storage
 assets/       Images and other static assets
-
-## Screenshots
-
-### Route Planner
-
-![Route Planner](assets/images/screenshots/routeplanningscreen.jpg)
-
-### Route Results
-
-![Route Results](assets/images/screenshots/routeresults.jpg)
-
-### Accessibility Preferences
-
-![Accessibility Preferences](assets/images/screenshots/preferencescreen.jpg)
-
-### Route Card
-
-![Route Card](assets/images/screenshots/routecard.jpg)
 
 ## Setup Instructions
 
