@@ -2,32 +2,76 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { MaterialIcons } from '@expo/vector-icons';
+
+const PRIMARY = '#0052CC';
+const TEXT_MUTED = '#6B82A8';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
         tabBarButton: HapticTab,
-      }}>
+
+        tabBarActiveTintColor: '#0052CC',
+        tabBarInactiveTintColor: '#6B82A8',
+
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 1,
+          borderTopColor: '#D0DCF0',
+          height: 70,
+          paddingTop: 6,
+          paddingBottom: 8,
+        },
+
+        tabBarLabelStyle: {
+         fontSize: 11,
+         fontWeight: '600',
+         marginTop: 2,
+        },
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Plan Route',
+          tabBarIcon: ({ color }) => (
+           <MaterialIcons
+            name="map"
+            size={24}
+            color={color}
+           />
+          ),
         }}
       />
+
       <Tabs.Screen
-        name="explore"
+        name="preferences"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Preferences',
+          tabBarIcon: ({ color }) => (
+           <MaterialIcons
+            name="accessible"
+            size={24}
+            color={color}
+           />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="saved"
+        options={{
+          title: 'Saved Routes',
+          tabBarIcon: ({ color }) => (
+           <MaterialIcons
+            name="favorite"
+            size={24}
+            color={color}
+           />
+          ),
         }}
       />
     </Tabs>
